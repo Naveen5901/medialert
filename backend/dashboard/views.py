@@ -1,0 +1,45 @@
+from datetime import date
+
+from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.models import User
+
+from medicines.models import Medicine
+
+
+@login_required(login_url='login')
+def user_dashboard(request):
+    today = date.today()
+    total_medicines = Medicine.objects.filter(user=request.user).count()
+    todays_reminders = Medicine.objects.filter(
+        user=request.user,
+        start_date__lte=today,
+        end_date__gte=today,
+    ).count()
+    missed_medicines = Medicine.objects.filter(user=request.user, end_date__lt=today).count()
+    water_intake = request.user.profile.water_goal
+
+    context = {
+        'total_medicines': total_medicines,
+        'todays_reminders': todays_reminders,
+        'missed_medicines': missed_medicines,
+        'water_intake': water_intake,
+    }
+    return render(request, 'dashboard/user_dashboard.html', context)
+
+
+@login_required(login_url='login')
+def admin_dashboard(request):
+    today = date.today()
+    total_users = User.objects.count()
+    total_medicines = Medicine.objects.count()
+    active_reminders = Medicine.objects.filter(start_date__lte=today, end_date__gte=today).count()
+    total_reports = Medicine.objects.filter(end_date__lt=today).count()
+
+    context = {
+        'total_users': total_users,
+        'total_medicines': total_medicines,
+        'active_reminders': active_reminders,
+        'total_reports': total_reports,
+    }
+    return render(request, 'dashboard/admin_dashboard.html', context)

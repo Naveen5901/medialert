@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | MediAlert{% endblock %}
+
+{% block content %}
+<section class="rounded-[2rem] bg-white/95 p-8 shadow-xl shadow-slate-200/80 dark:bg-slate-900/90 dark:shadow-none md:p-12">
+    <div class="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+        <div>
+            <p class="mb-4 inline-flex rounded-full bg-brand-100 px-4 py-2 text-sm font-semibold text-brand-700 dark:bg-brand-900/20 dark:text-brand-200">Smart health reminder system</p>
+            <h1 class="text-4xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 sm:text-5xl">Smart Medicine Reminder System</h1>
+            <p class="mt-6 max-w-2xl text-base leading-8 text-slate-700 dark:text-slate-300">Never miss your medicines again. Get reminders, track your medicine history, and manage your health efficiently.</p>
+            <div class="mt-10 flex flex-wrap gap-4">
+                <a href="{% url 'login' %}" class="inline-flex items-center justify-center rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700">Login</a>
+                <a href="{% url 'register' %}" class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">Register</a>
+            </div>
+        </div>
+        <div class="rounded-[2rem] bg-slate-50 p-8 shadow-inner shadow-slate-200/80 dark:bg-slate-800 dark:shadow-slate-900/50">
+            <h2 class="text-xl font-semibold text-slate-900 dark:text-slate-100">Why this system matters</h2>
+            <div class="mt-6 space-y-5 text-slate-700 dark:text-slate-300">
+                <p>The Smart Medicine Reminder System is developed to help people remember medicines on time. It is useful for elderly people, diabetic patients, and busy employees.</p>
+                <p>Many people forget medicine timings and health routines. Missing medicines can create health problems. There is a need for a simple digital reminder system.</p>
+                <p>Our system sends medicine reminders, stores medicine history, and helps users maintain their daily health routine properly.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mt-12 grid gap-10 lg:grid-cols-2">
+    <div class="rounded-[2rem] bg-white p-8 shadow-xl shadow-slate-200/70 dark:bg-slate-900 dark:shadow-slate-900/40">
+        <h2 class="text-2xl font-semibold text-slate-900 dark:text-slate-100">Key benefits</h2>
+        <ul class="mt-6 space-y-4 text-slate-700 dark:text-slate-300">
+            <li class="flex items-start gap-3"><span class="mt-1 inline-flex h-3.5 w-3.5 rounded-full bg-brand-600"></span>Provide medicine reminders</li>
+            <li class="flex items-start gap-3"><span class="mt-1 inline-flex h-3.5 w-3.5 rounded-full bg-brand-600"></span>Reduce missed medicine doses</li>
+            <li class="flex items-start gap-3"><span class="mt-1 inline-flex h-3.5 w-3.5 rounded-full bg-brand-600"></span>Improve daily health management</li>
+            <li class="flex items-start gap-3"><span class="mt-1 inline-flex h-3.5 w-3.5 rounded-full bg-brand-600"></span>Help elderly and busy users</li>
+        </ul>
+    </div>
+    <div class="rounded-[2rem] bg-brand-600 p-8 text-white shadow-xl shadow-brand-500/30">
+        <h2 class="text-2xl font-semibold">How it works</h2>
+        <div class="mt-6 space-y-5 text-sm leading-7">
+            <p>User → Django server → Database → Reminder notifications.</p>
+            <p>The working process of the system is simple and user-friendly. First, the user registers and logs into the application. After login, the user can add medicine details such as medicine name, dosage, and reminder time. The system stores the information in the database and automatically sends reminder notifications at the scheduled time. Users can also view their daily medicine history through the dashboard.</p>
+        </div>
+    </div>
+</section>
+
+<section class="mt-12 rounded-[2rem] bg-white p-8 shadow-xl shadow-slate-200/70 dark:bg-slate-900 dark:shadow-slate-900/40">
+    <h2 class="text-2xl font-semibold text-slate-900 dark:text-slate-100">Modules</h2>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-800">
+            <h3 class="font-semibold text-slate-900 dark:text-slate-100">User Module</h3>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">Handles user registration, login, and profile management.</p>
+        </div>
+        <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-800">
+            <h3 class="font-semibold text-slate-900 dark:text-slate-100">Medicine Module</h3>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">Allows users to add, update, and delete medicine details.</p>
+        </div>
+        <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-800">
+            <h3 class="font-semibold text-slate-900 dark:text-slate-100">Reminder Module</h3>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">Sends medicine reminders and alert notifications to users.</p>
+        </div>
+        <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-800">
+            <h3 class="font-semibold text-slate-900 dark:text-slate-100">Dashboard Module</h3>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">Displays medicine history, daily reports, and user activity.</p>
+        </div>
+    </div>
+</section>
+
+<section class="mt-12 rounded-[2rem] bg-white p-8 shadow-xl shadow-slate-200/70 dark:bg-slate-900 dark:shadow-slate-900/40">
+    <h2 class="text-2xl font-semibold text-slate-900 dark:text-slate-100">Terms & Conditions</h2>
+    <div class="mt-6 space-y-4 text-slate-700 dark:text-slate-300">
+        <p>The Smart Medicine Reminder System is developed to help people remember medicines on time. It is useful for elderly people, diabetic patients, and busy employees.</p>
+        <p>Many people forget medicine timings and health routines. Missing medicines can create health problems. There is a need for a simple digital reminder system.</p>
+        <p>Our system sends medicine reminders, stores medicine history, and helps users maintain their daily health routine properly.</p>
+        <p>• Provide medicine reminders<br>• Reduce missed medicine doses<br>• Improve daily health management<br>• Help elderly and busy users</p>
+        <p>The working process of the system is simple and user-friendly. First, the user registers and logs into the application. After login, the user can add medicine details such as medicine name, dosage, and reminder time. The system stores the information in the database and automatically sends reminder notifications at the scheduled time. Users can also view their daily medicine history through the dashboard.</p>
+        <p>User Module: Handles user registration, login, and profile management.</p>
+        <p>Medicine Module: Allows users to add, update, and delete medicine details.</p>
+        <p>Reminder Module: Sends medicine reminders and alert notifications to users.</p>
+        <p>Dashboard Module: Displays medicine history, daily reports, and user activity.</p>
+        <p>Future updates may include AI suggestions, voice reminders, and smartwatch support. The Smart Medicine Reminder System helps users take medicines on time through reminders and digital tracking. It improves health management and is simple to use.</p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Water Intake | MediAlert{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-3xl space-y-8">
+    <div class="flex items-center justify-between">
+        <h1 class="text-3xl font-semibold text-slate-900 dark:text-slate-100">Water Intake Tracking</h1>
+        <a href="{% url 'user_dashboard' %}" class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-slate-50 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">Back to Dashboard</a>
+    </div>
+    
+    <div class="rounded-[2rem] bg-white p-8 shadow-xl dark:bg-slate-900">
+        <h2 class="text-xl font-semibold text-slate-900 dark:text-slate-100">Set Your Daily Water Goal</h2>
+        <form method="POST" class="mt-6 space-y-6">
+            {% csrf_token %}
+            <div>
+                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Daily Water Goal (Liters)</label>
+                <div class="mt-2 flex items-center gap-2">
+                    <input type="number" name="water_goal" value="{{ water_goal }}" step="0.1" min="0" max="10" class="w-32 rounded-lg border bg-white px-3 py-2 text-slate-900 dark:bg-slate-700 dark:text-slate-100" />
+                    <span class="text-slate-600 dark:text-slate-400">L</span>
+                </div>
+                <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Recommended: 2-3 liters per day</p>
+            </div>
+            <button type="submit" class="rounded-full bg-brand-600 px-6 py-2 text-white transition hover:bg-brand-700">Save Water Goal</button>
+        </form>
+    </div>
+
+    <div class="rounded-[2rem] bg-white p-8 shadow-xl dark:bg-slate-900">
+        <h2 class="text-xl font-semibold text-slate-900 dark:text-slate-100">Your Current Goal</h2>
+        <div class="mt-6 rounded-lg border bg-slate-50 p-6 dark:bg-slate-800">
+            <p class="text-sm text-slate-600 dark:text-slate-400">Daily water intake goal</p>
+            <p class="mt-2 text-4xl font-bold text-slate-900 dark:text-slate-100">{{ water_goal }}<span class="text-lg"> L</span></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

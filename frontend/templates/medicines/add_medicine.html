@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Medicine | MediAlert{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-2xl space-y-8">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="text-3xl font-semibold text-slate-900 dark:text-slate-100">Add New Medicine</h1>
+            <p class="mt-2 text-slate-600 dark:text-slate-300">Enter your medicine details and set reminders.</p>
+        </div>
+        <a href="{% url 'medicine_list' %}" class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-slate-50 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">View All Medicines</a>
+    </div>
+
+    {% if messages %}
+    <div class="space-y-3">
+        {% for message in messages %}
+        <div class="rounded-3xl border px-4 py-3 text-sm {% if message.tags == 'error' %}border-red-300 bg-red-50 text-red-700 dark:border-red-600 dark:bg-red-900/40 dark:text-red-200{% else %}border-brand-300 bg-brand-50 text-brand-700 dark:border-brand-600 dark:bg-brand-900/30 dark:text-brand-100{% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST" class="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+        {% csrf_token %}
+        <div class="grid gap-6 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+                <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300" for="medicine_name">Medicine Name</label>
+                <input id="medicine_name" name="medicine_name" type="text" required class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100" placeholder="e.g. Paracetamol, Aspirin">
+            </div>
+
+            <div>
+                <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300" for="dosage">Dosage</label>
+                <input id="dosage" name="dosage" type="text" required class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100" placeholder="e.g. 1 Tablet, 2 Capsules">
+            </div>
+
+            <div>
+                <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300" for="reminder_time">Reminder Time</label>
+                <input id="reminder_time" name="reminder_time" type="time" required class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+            </div>
+
+            <div>
+                <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300" for="start_date">Start Date</label>
+                <input id="start_date" name="start_date" type="date" required class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+            </div>
+
+            <div>
+                <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300" for="end_date">End Date</label>
+                <input id="end_date" name="end_date" type="date" required class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+            </div>
+        </div>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <button type="submit" class="flex-1 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700">Add Medicine</button>
+            <a href="{% url 'user_dashboard' %}" class="flex-1 rounded-full border border-slate-200 bg-slate-50 px-6 py-3 text-center text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

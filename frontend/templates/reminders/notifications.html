@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Notifications | MediAlert{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <div>
+        <h1 class="text-3xl font-semibold text-slate-900 dark:text-slate-100">Notifications</h1>
+        <p class="mt-2 text-slate-600 dark:text-slate-300">Your latest reminder notifications are shown below.</p>
+    </div>
+    {% if notifications %}
+    <div class="space-y-4">
+        {% for notification in notifications %}
+        <div class="rounded-3xl border border-blue-200 bg-blue-50 p-6 dark:border-blue-800 dark:bg-blue-900/30">
+            <p class="text-slate-800 dark:text-slate-200">{{ notification.message }}</p>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">{{ notification.created_at }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-12 text-center dark:border-slate-700 dark:bg-slate-800/50">
+        <svg class="mx-auto h-12 w-12 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+        </svg>
+        <h3 class="mt-4 text-lg font-semibold text-slate-900 dark:text-slate-100">No notifications</h3>
+        <p class="mt-2 text-slate-600 dark:text-slate-300">You're all caught up!</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+

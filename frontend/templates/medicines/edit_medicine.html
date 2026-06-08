@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="mx-auto max-w-2xl space-y-8">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="text-3xl font-semibold text-slate-900 dark:text-slate-100">Edit Medicine</h1>
+            <p class="mt-2 text-slate-600 dark:text-slate-300">Update the medicine details and schedule.</p>
+        </div>
+        <a href="{% url 'medicine_list' %}" class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-slate-50 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">Back to Medicines</a>
+    </div>
+
+    <form method="POST" class="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+        {% csrf_token %}
+
+        <div class="grid gap-6 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+                <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300" for="medicine_name">Medicine Name</label>
+                <input id="medicine_name" name="medicine_name" type="text" required value="{{ medicine.medicine_name }}" class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+            </div>
+
+            <div>
+                <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300" for="dosage">Dosage</label>
+                <input id="dosage" name="dosage" type="text" required value="{{ medicine.dosage }}" class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+            </div>
+
+            <div>
+                <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300" for="reminder_time">Reminder Time</label>
+                <input id="reminder_time" name="reminder_time" type="time" required value="{{ medicine.reminder_time|time:'H:i' }}" class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+            </div>
+
+            <div>
+                <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300" for="start_date">Start Date</label>
+                <input id="start_date" name="start_date" type="date" required value="{{ medicine.start_date }}" class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+            </div>
+
+            <div>
+                <label class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300" for="end_date">End Date</label>
+                <input id="end_date" name="end_date" type="date" required value="{{ medicine.end_date }}" class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+            </div>
+        </div>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <button type="submit" class="flex-1 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700">Save Changes</button>
+            <a href="{% url 'medicine_list' %}" class="flex-1 rounded-full border border-slate-200 bg-slate-50 px-6 py-3 text-center text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">Cancel</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
