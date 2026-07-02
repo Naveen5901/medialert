@@ -86,4 +86,3 @@ def delete_medicine(request, medicine_id):
         messages.success(request, f'Medicine "{medicine_name}" deleted successfully!')
 
     return redirect('medicine_list')
-

@@ -54,41 +54,48 @@ def register_view(request):
 
 @login_required(login_url='login')
 def profile_view(request):
-    # Ensure profile exists to avoid template lookup errors
     from .models import Profile
-    try:
-        _ = request.user.profile
-    except Profile.DoesNotExist:
-        Profile.objects.create(user=request.user)
 
-    # Handle profile update (name, email, profile image)
-    if request.method == 'POST':
-        fullname = request.POST.get('fullname', '').strip()
-        email = request.POST.get('email', '').strip().lower()
+    try:
+        profile = request.user.profile
+    except Profile.DoesNotExist:
+        profile = Profile.objects.create(user=request.user)
+
+    if request.method == "POST":
+
+        # Delete Image
+        if "delete_image" in request.POST:
+            if profile.image:
+                profile.image.delete(save=False)
+                profile.image = None
+                profile.save()
+
+            messages.success(request, "Profile image deleted successfully.")
+            return redirect("profile")
+
+        # Update Profile
+        fullname = request.POST.get("fullname", "").strip()
+        email = request.POST.get("email", "").strip().lower()
 
         user = request.user
+
         if fullname:
             user.first_name = fullname
+
         if email:
             user.email = email
             user.username = email
+
         user.save()
 
-        # handle uploaded image
-        profile = getattr(user, 'profile', None)
-        if profile is None:
-            from .models import Profile
-            profile = Profile.objects.create(user=user)
-
-        if 'profile_image' in request.FILES:
-            profile.image = request.FILES['profile_image']
+        if "profile_image" in request.FILES:
+            profile.image = request.FILES["profile_image"]
             profile.save()
 
-        messages.success(request, 'Profile updated successfully.')
-        return redirect('profile')
+        messages.success(request, "Profile updated successfully.")
+        return redirect("profile")
 
-    return render(request, 'users/profile.html')
-
+    return render(request, "users/profile.html")
 
 def logout_view(request):
     logout(request)

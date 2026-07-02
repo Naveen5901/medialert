@@ -5,6 +5,8 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 
 from medicines.models import Medicine
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect
 
 
 @login_required(login_url='login')
@@ -43,3 +45,75 @@ def admin_dashboard(request):
         'total_reports': total_reports,
     }
     return render(request, 'dashboard/admin_dashboard.html', context)
+
+@login_required(login_url='login')
+def user_management(request):
+    users = User.objects.all()
+
+    context = {
+        'users': users,
+    }
+
+    return render(
+        request,
+        'dashboard/user_management.html',
+        context
+    )
+@login_required(login_url='login')
+def user_management(request):
+    users = User.objects.all()
+
+    return render(
+        request,
+        'dashboard/user_management.html',
+        {
+            'users': users
+        }
+    )
+
+@login_required(login_url='login')
+def view_user(request, user_id):
+    user = get_object_or_404(User, id=user_id)
+
+    return render(
+        request,
+        'dashboard/view_user.html',
+        {
+            'user_obj': user
+        }
+    )
+
+@login_required(login_url='login')
+def edit_user(request, user_id):
+    user = get_object_or_404(User, id=user_id)
+
+    if request.method == 'POST':
+        user.first_name = request.POST.get('fullname')
+        user.email = request.POST.get('email')
+
+        user.save()
+
+        messages.success(request, 'User updated successfully.')
+        return redirect('user_management')
+
+    return render(
+        request,
+        'dashboard/edit_user.html',
+        {
+            'user_obj': user
+        }
+    )
+
+
+@login_required(login_url='login')
+def delete_user(request, user_id):
+    user = get_object_or_404(User, id=user_id)
+
+    if request.user.id == user.id:
+        messages.error(request, 'You cannot delete your own account.')
+        return redirect('user_management')
+
+    user.delete()
+
+    messages.success(request, 'User deleted successfully.')
+    return redirect('user_management')

@@ -7,17 +7,13 @@ from django.conf.urls.static import static
 
 
 def home(request):
-    return render(request, 'index.html')
+    return render(request, 'home.html')
 
 
 urlpatterns = [
 
     # Home Page
-    path(
-        '',
-        home,
-        name='home'
-    ),
+    path('',home,name='home'),
 
     # Django Admin
     path(
